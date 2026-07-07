@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green Valley Dairy Farm</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Optional: custom base styles for fine-tuning -->
+    <style>
+        /* minimal custom overrides for smoothness */
+        .hero-bg {
+            background: linear-gradient(rgba(20, 40, 20, 0.55), rgba(10, 30, 10, 0.65)),
+                url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKcddxqG6K4UTLNbmeS2vKwC-o1rSM_7eYSXePrUWFCV9EQ9gWIm8Jttc&s');
+            background-size: cover;
+            background-position: center 25%;
+        }
+        .btn-primary {
+            background: #3d6b3d;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-primary:hover {
+            background: #2a542a;
+            transform: scale(1.02);
+        }
+        .btn-secondary {
+            border: 2px solid #3d6b3d;
+            color: #1d3b1d;
+            background: transparent;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-secondary:hover {
+            background: #3d6b3d;
+            color: white;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 60%;
+            height: 4px;
+            background: #b6d2a8;
+            border-radius: 4px;
+        }
+        .step-number {
+            background: #2b4f2b;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0 auto 0.7rem;
+            box-shadow: 0 4px 8px rgba(0, 20, 0, 0.1);
+        }
+        .step-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 0.8rem;
+            display: block;
+            background: #dce8d4;
+        }
+        .item-image, .product-image {
+            width: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            background: #dce8d4;
+        }
+        .item-image { height: 200px; }
+        .product-image { height: 150px; }
+        .practice-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem 2rem;
+            background: #eef5e9;
+            padding: 2.2rem 2.5rem;
+            border-radius: 48px;
+            border: 1px solid #c7dbc0;
+            list-style: none;
+        }
+        .practice-list li {
+            font-size: 1.15rem;
+            padding: 0.4rem 0;
+            color: #1d361d;
+            font-weight: 500;
+        }
+        .footer-bg {
+            background: #1f3a1f;
+            border-radius: 50px 50px 0 0;
+        }
+        @media (max-width: 640px) {
+            .hero-content { padding: 1.5rem; }
+            .container { padding-left: 1rem; padding-right: 1rem; }
+        }
+    </style>
+</head>
+<body class="bg-[#faf8f2] text-[#1e2f1c] font-sans antialiased">
+
+    <!-- ========== HEADER (sticky) ========== -->
+    <header class="bg-[#2b4f2b] shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 md:px-8 py-4 flex flex-wrap items-center justify-between">
+            <div class="logo">
+                <h1 class="text-3xl md:text-4xl font-semibold text-[#f5fce8] tracking-wide">
+                    🐄 Green Valley <span class="font-light text-[#e0f0c0]">Dairy</span>
+                </h1>
+                <p class="text-[#d0e0b8] text-sm tracking-wider mt-0.5">Since 2006 · Excellence in Every Drop</p>
+            </div>
+            <nav class="nav">
+                <ul class="flex flex-wrap gap-4 md:gap-6 list-none">
+                    <li><a href="#home" class="text-[#f0f7e0] font-medium text-base md:text-lg border-b-2 border-transparent hover:border-[#f9d56e] hover:text-[#f9d56e] transition">Home</a></li>
+                    <li><a href="#about" class="text-[#f0f7e0] font-medium text-base md:text-lg border-b-2 border-transparent hover:border-[#f9d56e] hover:text-[#f9d56e] transition">About</a></li>
+                    <li><a href="#cattle" class="text-[#f0f7e0] font-medium text-base md:text-lg border-b-2 border-transparent hover:border-[#f9d56e] hover:text-[#f9d56e] transition">Cattle</a></li>
+                    <li><a href="#products" class="text-[#f0f7e0] font-medium text-base md:text-lg border-b-2 border-transparent hover:border-[#f9d56e] hover:text-[#f9d56e] transition">Products</a></li>
+                    <li><a href="#process" class="text-[#f0f7e0] font-medium text-base md:text-lg border-b-2 border-transparent hover:border-[#f9d56e] hover:text-[#f9d56e] transition">Process</a></li>
+                    <li><a href="#contact" class="text-[#f0f7e0] font-medium text-base md:text-lg border-b-2 border-transparent hover:border-[#f9d56e] hover:text-[#f9d56e] transition">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section id="home" class="hero-bg min-h-[580px] flex items-center text-center rounded-b-[50px] mb-10">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto p-6 md:p-10 bg-[#faf8eb]/80 backdrop-blur-sm rounded-[40px] shadow-xl">
+                <h1 class="text-4xl md:text-6xl font-bold text-[#1d3b1d] leading-tight">Fresh from the Pasture</h1>
+                <p class="text-xl md:text-2xl text-[#2a4728] font-medium mt-2">Pure milk · happy cows · family tradition</p>
+                <div class="mt-6 flex flex-wrap justify-center gap-4">
+                    <button class="btn-primary text-white font-semibold px-8 py-3 rounded-full text-lg shadow-md">Explore Our Farm</button>
+                    <button class="btn-secondary font-semibold px-8 py-3 rounded-full text-lg">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="py-12 md:py-16">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center">
+                <div class="md:w-3/5">
+                    <h2 class="section-title text-3xl md:text-4xl font-semibold text-[#1f3f1f] inline-block relative mb-6">About Our Farm</h2>
+                    <p class="text-lg text-[#2d482b] mb-4">Green Valley Dairy Farm was established in 2006 with a simple vision: to produce the highest quality dairy products while maintaining the utmost respect for nature and animal welfare.</p>
+                    <p class="text-lg text-[#2d482b] mb-6">Our farm operates on principles of sustainable agriculture, renewable energy, and ethical animal husbandry. Every product we create is a testament to our commitment to excellence and integrity.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-4">
+                        <div><h3 class="text-3xl font-bold text-[#1d3a1d]">500+</h3><p class="text-[#3d5c3a] font-medium">Acres</p></div>
+                        <div><h3 class="text-3xl font-bold text-[#1d3a1d]">2,000+</h3><p class="text-[#3d5c3a] font-medium">Cows</p></div>
+                        <div><h3 class="text-3xl font-bold text-[#1d3a1d]">50K+</h3><p class="text-[#3d5c3a] font-medium">Liters Daily</p></div>
+                        <div><h3 class="text-3xl font-bold text-[#1d3a1d]">15+</h3><p class="text-[#3d5c3a] font-medium">Products</p></div>
+                    </div>
+                </div>
+                <div class="md:w-2/5">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGlSSRZN197RwPRb9qRlbhdv87ltaY8EjKKQ9rftk7XQ&s=10" alt="Dairy Farm" class="w-full rounded-[40px] shadow-md">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CATTLE ========== -->
+    <section id="cattle" class="py-12 md:py-16 border-y border-[#deecda] bg-[#fcfdfa]">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-3xl md:text-4xl font-semibold text-[#1f3f1f] inline-block relative mb-4">Our Premium Cattle</h2>
+            <p class="text-lg text-[#3d5c3a] max-w-2xl mb-8">Each breed is carefully selected and managed to ensure optimal milk production and animal welfare.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Holstein -->
+                <div class="bg-white rounded-[32px] p-6 shadow-md border border-[#e2ede0] hover:border-[#b3caa5] hover:-translate-y-1 transition text-center">
+                    <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS0kBlMVCY7Hcvju_3mGvJLdmWQc-ynnYpuZ-tSuTthA&s=10" alt="Holstein Friesians">
+                    <h3 class="text-2xl font-semibold text-[#1d3a1d] mt-3">Holstein Friesians</h3>
+                    <p class="text-[#3d5c3a]">High-yield, gentle giants — the backbone of our fresh milk production.</p>
+                    <div class="mt-3 text-sm text-[#2d482b]"><strong>Milk:</strong> 35-40 L/day</div>
+                </div>
+                <!-- Jersey -->
+                <div class="bg-white rounded-[32px] p-6 shadow-md border border-[#e2ede0] hover:border-[#b3caa5] hover:-translate-y-1 transition text-center">
+                    <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcTycHizkBigXfK92t5O6jOaO_FHWpPUwFfjHm1DIdUQ&s=10" alt="Jersey Cows">
+                    <h3 class="text-2xl font-semibold text-[#1d3a1d] mt-3">Jersey Cows</h3>
+                    <p class="text-[#3d5c3a]">Rich, golden milk with high butterfat — perfect for cheese and cream.</p>
+                    <div class="mt-3 text-sm text-[#2d482b]"><strong>Milk:</strong> 18-25 L/day</div>
+                </div>
+                <!-- Guernsey -->
+                <div class="bg-white rounded-[32px] p-6 shadow-md border border-[#e2ede0] hover:border-[#b3caa5] hover:-translate-y-1 transition text-center">
+                    <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLG3G_juAx9Cg8QwuT0ohfATaEKNUBMDskye7TGyVVJA&s=10" alt="Guernsey Cattle">
+                    <h3 class="text-2xl font-semibold text-[#1d3a1d] mt-3">Guernsey Cattle</h3>
+                    <p class="text-[#3d5c3a]">Known for their docile nature and protein-rich, creamy milk.</p>
+                    <div class="mt-3 text-sm text-[#2d482b]"><strong>Milk:</strong> 20-28 L/day</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRODUCTS ========== -->
+    <section id="products" class="py-12 md:py-16">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-3xl md:text-4xl font-semibold text-[#1f3f1f] inline-block relative mb-4">Our Dairy Products</h2>
+            <p class="text-lg text-[#3d5c3a] max-w-2xl mb-8">Every product is crafted with care using traditional methods and the finest natural ingredients.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-[28px] p-4 border border-[#e2ede0] hover:border-[#9ebd8e] shadow-sm transition text-center">
+                    <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGlSSRZN197RwPRb9qRlbhdv87ltaY8EjKKQ9rftk7XQ&s=10" alt="Fresh milk">
+                    <h3 class="text-xl font-semibold text-[#1e3a1e] mt-3">Fresh Whole Milk</h3>
+                    <p class="text-[#3b5839]">Pasteurized, homogenized, and bottled within hours.</p>
+                    <div class="mt-2 text-sm text-[#3d5c3a]">📦 1L, 2L, 5L</div>
+                </div>
+                <div class="bg-white rounded-[28px] p-4 border border-[#e2ede0] hover:border-[#9ebd8e] shadow-sm transition text-center">
+                    <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS0kBlMVCY7Hcvju_3mGvJLdmWQc-ynnYpuZ-tSuTthA&s=10" alt="Artisan cheese">
+                    <h3 class="text-xl font-semibold text-[#1e3a1e] mt-3">Artisan Cheese</h3>
+                    <p class="text-[#3b5839]">Aged cheddar, gouda, and fresh curds from our creamery.</p>
+                    <div class="mt-2 text-sm text-[#3d5c3a]">🧀 Aged 12-24 months</div>
+                </div>
+                <div class="bg-white rounded-[28px] p-4 border border-[#e2ede0] hover:border-[#9ebd8e] shadow-sm transition text-center">
+                    <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcTycHizkBigXfK92t5O6jOaO_FHWpPUwFfjHm1DIdUQ&s=10" alt="Organic butter">
+                    <h3 class="text-xl font-semibold text-[#1e3a1e] mt-3">Organic Butter</h3>
+                    <p class="text-[#3b5839]">Churned from grass-fed cream — rich and spreadable.</p>
+                    <div class="mt-2 text-sm text-[#3d5c3a]">🧈 86% Butterfat</div>
+                </div>
+                <div class="bg-white rounded-[28px] p-4 border border-[#e2ede0] hover:border-[#9ebd8e] shadow-sm transition text-center">
+                    <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLG3G_juAx9Cg8QwuT0ohfATaEKNUBMDskye7TGyVVJA&s=10" alt="Greek Yogurt">
+                    <h3 class="text-xl font-semibold text-[#1e3a1e] mt-3">Greek Yogurt</h3>
+                    <p class="text-[#3b5839]">Thick, creamy probiotic-rich yogurt for healthy living.</p>
+                    <div class="mt-2 text-sm text-[#3d5c3a]">🦠 Live cultures</div>
+                </div>
+                <div class="bg-white rounded-[28px] p-4 border border-[#e2ede0] hover:border-[#9ebd8e] shadow-sm transition text-center">
+                    <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGlSSRZN197RwPRb9qRlbhdv87ltaY8EjKKQ9rftk7XQ&s=10" alt="Ice Cream">
+                    <h3 class="text-xl font-semibold text-[#1e3a1e] mt-3">Premium Ice Cream</h3>
+                    <p class="text-[#3b5839]">Artisan ice cream in seasonal flavors. Made with fresh milk.</p>
+                    <div class="mt-2 text-sm text-[#3d5c3a]">🍦 12% Fat</div>
+                </div>
+                <div class="bg-white rounded-[28px] p-4 border border-[#e2ede0] hover:border-[#9ebd8e] shadow-sm transition text-center">
+                    <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS0kBlMVCY7Hcvju_3mGvJLdmWQc-ynnYpuZ-tSuTthA&s=10" alt="Whey Protein">
+                    <h3 class="text-xl font-semibold text-[#1e3a1e] mt-3">Whey Protein</h3>
+                    <p class="text-[#3b5839]">Natural, unflavored whey — perfect for smoothies and baking.</p>
+                    <div class="mt-2 text-sm text-[#3d5c3a]">💪 90% Protein</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESS (9 steps) ========== -->
+    <section id="process" class="py-12 md:py-16 bg-[#fcfdfa] border-y border-[#deecda]">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-3xl md:text-4xl font-semibold text-[#1f3f1f] inline-block relative mb-4">Our 9‑Step Process</h2>
+            <p class="text-lg text-[#3d5c3a] max-w-2xl mb-8">Every step is meticulously monitored to ensure quality from farm to table.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-white rounded-[30px] p-6 border border-[#e6efe2] hover:border-[#b9d0ab] shadow-sm transition text-center">
+                    <img class="step-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKcddxqG6K4UTLNbmeS2vKwC-o1rSM_7eYSXePrUWFCV9EQ9gWIm8Jttc&s" alt="Grazing">
+                    <div class="step-number">1</div>
+                    <h3 class="text-xl font-semibold text-[#1d3a1d]">Organic Grazing</h3>
+                    <p class="text-[#3e5e3b]">Cows graze freely on 500 acres of certified organic pasture.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="bg-white rounded-[30px] p-6 border border-[#e6efe2] hover:border-[#b9d0ab] shadow-sm transition text-center">
+                    <img class="step-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGlSSRZN197RwPRb9qRlbhdv87ltaY8EjKKQ9rftk7XQ&s=10" alt="Milking">
+                    <div class="step-number">2</div>
+                    <h3 class="text-xl font-semibold text-[#1d3a1d]">Gentle Milking</h3>
+                    <p class="text-[#3e5e3b]">Advanced robotic systems gently extract milk while monitoring health.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="bg-white rounded-[30px] p-6 border border-[#e6efe2] hover:border-[#b9d0ab] shadow-sm transition text-center">
+                    <img class="step-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS0kBlMVCY7Hcvju_3mGvJLdmWQc-ynnYpuZ-tSuTthA&s=10" alt="Collection">
+                    <div class="step-number">3</div>
+                    <h3 class="text-xl font-semibold text-[#1d3a1d]">Collection</h3>
+                    <p class="text-[#3e5e3b]">Fresh milk is collected and immediately cooled to 4°C.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="bg-white rounded-[30px] p-6 border border-[#e6efe2] hover:border-[#b9d0ab] shadow-sm transition text-center">
+                    <img class="step-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcTycHizkBigXfK92t5O6jOaO_FHWpPUwFfjHm1DIdUQ&s=10" alt="Testing">
+                    <div class="step-number">4</div>
+                    <h3 class="text-xl font-semibold text-[#1d3a1d]">Quality Testing</h3>
+                    <p class="text-[#3e5e3b]">Comprehensive testing for purity, nutrition, and pathogens.</p>
+                </div>
+                <!-- Step 5 -->
+                <div class="bg-white rounded-[30px] p-6 border border-[#e6efe2] hover:border-[#b9d0ab] shadow-sm transition text-center">
+                    <img class="step-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLG3G_juAx9Cg8QwuT0ohfATaEKNUBMDskye7TGyVVJA&s=10" alt="Pasteurization">
+                    <div class="step-number">5</div>
+                    <h3 class="text-xl font-semibold text-[#1d3a1d]">Pasteurization</h3>
+                    <p class="text-[#3e5e3b]">Flash heating to eliminate bacteria while preserving nutrients.</p>
+                </div>
+                <!-- Step 6 -->
+                <div class="bg-white rounded-[30px] p-6 border border-[#e6efe2] hover:border-[#b9d0ab] shadow-sm transition text-center">
+                    <img class="step-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKcddxqG6K4UTLNbmeS2vKwC-o1rSM_7eYSXePrUWFCV9EQ9gWIm8Jttc&s" alt="Processing">
+                    <div class="step-number">6</div>
+                    <h3 class="text-xl font-semibold text-[#1d3a1d]">Processing</h3>
+                    <p class="text-[#3e5e3b]">Specialized processing into cheese, yogurt, butter, and more.</p>
+                </div>
+                <!-- Step 7 -->
+                <div class="bg-white rounded-[30px] p-6 border border-[#e6efe2] hover:border-[#b9d0ab] shadow-sm transition text-center">
+                    <img class="step-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGlSSRZN197RwPRb9qRlbhdv87ltaY8EjKKQ9rftk7XQ&s=10" alt="Packaging">
+                    <div class="step-number">7</div>
+                    <h3 class="text-xl font-semibold text-[#1d3a1d]">Eco-Friendly Packaging</h3>
+                    <p class="text-[#3e5e3b]">Sustainable, recyclable materials that maintain freshness.</p>
+                </div>
+                <!-- Step 8 -->
+                <div class="bg-white rounded-[30px] p-6 border border-[#e6efe2] hover:border-[#b9d0ab] shadow-sm transition text-center">
+                    <img class="step-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS0kBlMVCY7Hcvju_3mGvJLdmWQc-ynnYpuZ-tSuTthA&s=10" alt="Inspection">
+                    <div class="step-number">8</div>
+                    <h3 class="text-xl font-semibold text-[#1d3a1d]">Final Quality Check</h3>
+                    <p class="text-[#3e5e3b]">Final inspection ensures all products meet our high standards.</p>
+                </div>
+                <!-- Step 9 -->
+                <div class="bg-white rounded-[30px] p-6 border border-[#e6efe2] hover:border-[#b9d0ab] shadow-sm transition text-center">
+                    <img class="step-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcTycHizkBigXfK92t5O6jOaO_FHWpPUwFfjHm1DIdUQ&s=10" alt="Distribution">
+                    <div class="step-number">9</div>
+                    <h3 class="text-xl font-semibold text-[#1d3a1d]">Fresh Distribution</h3>
+                    <p class="text-[#3e5e3b]">Delivered to retailers and customers within 48 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SUSTAINABLE PRACTICES ========== -->
+    <section class="py-12 md:py-16">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-3xl md:text-4xl font-semibold text-[#1f3f1f] inline-block relative mb-6">Sustainable Farming Practices</h2>
+            <ul class="practice-list">
+                <li>✅ Organic, GMO‑free feed</li>
+                <li>✅ Solar‑powered milking parlors</li>
+                <li>✅ Manure composting &amp; reuse</li>
+                <li>✅ Water recycling systems</li>
+                <li>✅ Regular vet check‑ups</li>
+                <li>✅ Pasture rotation &amp; biodiversity</li>
+                <li>✅ Zero‑waste packaging initiative</li>
+                <li>✅ Local community partnerships</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="py-12 md:py-16 bg-[#f2f7ee] rounded-[40px_40px_0_0]">
+        <div class="container mx-auto px-4 md:px-8">
+            <h2 class="section-title text-3xl md:text-4xl font-semibold text-[#1f3f1f] inline-block relative mb-6">Contact Us</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 bg-[#f4f9ef] p-6 md:p-10 rounded-[48px] border border-[#d3e0cb]">
+                <div><h3 class="text-xl font-semibold text-[#1d3a1d]">📍 Farm Address</h3><p class="text-[#2d4a2b]">Green Valley Farm Rd,<br />Countryside, CV 12345</p></div>
+                <div><h3 class="text-xl font-semibold text-[#1d3a1d]">📞 Phone</h3><p class="text-[#2d4a2b]">+1 (555) 232‑7890</p></div>
+                <div><h3 class="text-xl font-semibold text-[#1d3a1d]">📧 Email</h3><p class="text-[#2d4a2b]">hello@greenvalleydairy.com</p></div>
+                <div><h3 class="text-xl font-semibold text-[#1d3a1d]">⏰ Hours</h3><p class="text-[#2d4a2b]">Mon – Fri: 7:00 – 18:00<br />Sat: 8:00 – 14:00</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer-bg text-[#e3f0d8] py-8 mt-2">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-base tracking-wide">© 2026 Green Valley Dairy Farm — Pure, Sustainable, Honest.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
